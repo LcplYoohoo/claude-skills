@@ -7,7 +7,9 @@ description: Record a decision with its prediction and a review date (/decide), 
 
 One markdown file per decision in `decisions/` at the project root, named `YYYY-MM-DD-slug.md`.
 A session-start hook or a dashboard can read the frontmatter to surface what's due.
-Pattern borrowed from seandavi/lifeos-template's `/decide` + `/decide-revisit`; a
+Pattern borrowed from the `/decide` + `/decide-revisit` skills in
+[seandavi/lifeos-template](https://github.com/seandavi/lifeos-template) by Sean Davis
+(CC BY 4.0), re-written shorter; a
 trading learning journal does this per 10-trade cycle — this generalizes it to
 everything else.
 

@@ -5,7 +5,7 @@ description: Get many quotes for one personal or business purchase without the p
 
 # quote-wrangler
 
-The pattern: one buyer, many sellers, one identical ask, a ledger that fills itself. In the video this came from, an agent found 82 pool builders in one city, emailed all of them, logged replies, answered FAQs from the owner's answers, followed up after three days, and had 8 quotes inside 24 hours spanning $120k–$240k for one design — after two weeks of in-person visits had produced zero. The arithmetic checked; the "saved $50,000" was the speaker's projection. The useful part is the process: **the agent drafts and tracks; the user sends.**
+The pattern: one buyer, many sellers, one identical ask, a ledger that fills itself. In the video this came from (a creator's clip shown on *The Next New Thing*, https://youtu.be/GE5V7yl9kzc), an agent found 82 pool builders in one city, emailed all of them, logged replies, answered FAQs from the owner's answers, followed up after three days, and had 8 quotes inside 24 hours spanning $120k–$240k for one design — after two weeks of in-person visits had produced zero. The arithmetic checked; the "saved $50,000" was the speaker's projection. The useful part is the process: **the agent drafts and tracks; the user sends.**
 
 **What already does this:** an email connector that can create drafts and search threads, and a markdown ledger. This skill adds no tool; it is the procedure and the ledger shape.
 

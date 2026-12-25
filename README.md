@@ -1,12 +1,34 @@
 # claude-skills
 
-Claude Code skills I use on my own machine, cleaned up for other people. Twelve so far.
+Claude Code skills I use on my own machine, cleaned up for other people. Fourteen so far.
 
 Each one lives in `skills/<name>/` and is a plain directory — a `SKILL.md` plus whatever
 references or scripts it needs. Nothing here installs anything, phones home, or runs at
-load time. Read them before you use them; that is the whole point of the first one. Sibling skills some of these mention by name (`verify-work`, `web-defender`, `ship-check`) are not published yet.
+load time. Read them before you use them; that is the whole point of the first one. Sibling skills some of these mention by name (`verify-work`, `web-defender`) are not published yet; `frontend-design` and `dataviz`, also mentioned, are Anthropic's.
+
+Several of these stand on other people's work. Who, what and under which licence is in [Credits](#credits) below.
 
 ## Skills
+
+| Skill | What it is for |
+|---|---|
+| [`skill-security-audit`](skills/skill-security-audit/) | Vet a third-party skill, plugin, hook or MCP config before it touches your machine |
+| [`skill-publishing`](skills/skill-publishing/) | Publish your own skill without your name, paths or projects coming with it |
+| [`adversarial-code-review`](skills/adversarial-code-review/) | Eighteen angles that find the defects a re-read cannot, plus a mechanical checker |
+| [`reverse-engineer`](skills/reverse-engineer/) | Work out how software you own works from what it ships, without running it |
+| [`ship-check`](skills/ship-check/) | Browser support, contrast, landmarks and reduced motion, checked before a page ships |
+| [`webcraft`](skills/webcraft/) | A build workflow for web UI: tokens, generated imagery, compression, visual verification |
+| [`deep-extract`](skills/deep-extract/) | Take apart a video or article that is selling something, one graded claim at a time |
+| [`claude-desktop-windows-triage`](skills/claude-desktop-windows-triage/) | Why Claude Desktop on Windows died or relaunched, from its own logs |
+| [`pine-v6-guidelines`](skills/pine-v6-guidelines/) | Pine Script v6 guardrails, including four changes that move backtest numbers silently |
+| [`infographic`](skills/infographic/) | Explanatory figures as self-contained SVG from a small JSON spec |
+| [`deslopify-copy`](skills/deslopify-copy/) | Strip the AI-writing tells from customer-facing copy, then add specifics |
+| [`decisions-ledger`](skills/decisions-ledger/) | Record a decision with a prediction and a review date; grade it when it comes due |
+| [`quote-wrangler`](skills/quote-wrangler/) | Many quotes for one purchase without the phone calls; you send every message |
+| [`blockchain-expert`](skills/blockchain-expert/) | A blockchain and crypto reference desk in twelve files |
+
+To use one, copy its folder into `~/.claude/skills/` (or a project's `.claude/skills/`) after you
+have read it. Details on each follow.
 
 ### [`skill-security-audit`](skills/skill-security-audit/)
 
@@ -112,6 +134,10 @@ finding to a byte range or a runtime observation, labelled **Observed / Inferred
 Eight small Node scripts (identify, strings, asar, Electron fuses, SQLite, WASM, HAR, EVM), no
 dependencies, nothing executed, plus a 15-check `scripts/selftest.js`.
 
+The method (the order of work, the evidence labels, the route for each kind of target) is from
+[morluto/rea](https://github.com/morluto/rea), "Reverse Engineer Anything" (MIT), re-written here
+without its MCP server or installer. Credit for the method is theirs.
+
 ### [`adversarial-code-review`](skills/adversarial-code-review/)
 
 Attack code you just wrote before you call it done. Eighteen fixed angles that find the class
@@ -121,13 +147,20 @@ before acting, three cycles then stop. Built from real shipped defects; each ang
 that earned it. Ships `scripts/codecheck.js`, a zero-dependency static checker whose rules were
 each earned by a real bug, with its own regression fixtures.
 
+The rationalizations-table idea, the rules for handling a second reviewer and the
+runtime-verification workflow come from two skills in
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) by Addy Osmani (MIT):
+`doubt-driven-development` and `browser-testing-with-devtools`. The angles, every table row and
+the checker are written here.
+
 ### [`pine-v6-guidelines`](skills/pine-v6-guidelines/)
 
 Pine Script v6 guardrails: the v5-vs-v6 differences a model trained mostly on v5 will get wrong,
 including four that change backtest numbers with **no compile error** (the margin default,
 short-circuit `and`/`or`, `timeframe.period`, `strategy.exit` pair evaluation). Plus the
 house patterns worth copying (non-repainting higher-timeframe reads, self-documenting inputs) and
-a before-you-call-it-done list.
+a before-you-call-it-done list. Every v5-to-v6 fact is taken from TradingView's own *To Pine
+Script version 6* migration guide; the house patterns are marked as such.
 
 ### [`infographic`](skills/infographic/)
 
@@ -150,8 +183,10 @@ observations is theirs. Not for code comments or internal docs.
 
 One markdown file per real decision, with the prediction and a review date written down at the
 time (`/decide`), and a grading pass when the date comes (`/decide-revisit`): what we said
-would happen against what did. Pattern borrowed from seandavi/lifeos-template. The point is the
-scoreboard, not the narrative.
+would happen against what did. The point is the scoreboard, not the narrative. The `/decide` and
+`/decide-revisit` pattern is from [seandavi/lifeos-template](https://github.com/seandavi/lifeos-template)
+by Sean Davis ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)); this is a shorter re-write of the
+idea, not a copy of the text.
 
 ### [`claude-desktop-windows-triage`](skills/claude-desktop-windows-triage/)
 
@@ -188,7 +223,9 @@ read: a search snippet can never be VERIFIED, and a 403 ends that source instead
 worked around. Price calls get their own grades (HIT / NOT HIT / OPEN / VAGUE) and a ledger so
 open ones are graded when they come due. Ships the lane prompt template. It is a method, not a
 tool: you bring the transcript fetch, the subagents and a candle script. Not for a short video
-with a handful of claims.
+with a handful of claims. The coordinator shape (parallel lanes, one notes file each, one writer)
+follows Anthropic's `deep-research` skill; the claims ledger, the grades and the read-depth rule
+are added here.
 
 ### [`quote-wrangler`](skills/quote-wrangler/)
 
@@ -197,7 +234,9 @@ phone calls. The agent finds the providers from public listings, drafts one iden
 each, keeps a ledger of every reply, drafts the day-3 and day-7 follow-ups, and lays the quotes
 side by side on the same scope. **You send every message.** It drafts and tracks; it never
 emails, texts, calls, logs into a portal or commits money. One markdown file, no scripts. Not a
-service to sell; a way to shop one purchase well.
+service to sell; a way to shop one purchase well. The idea is from a creator's clip shown on
+*The Next New Thing* ([episode](https://youtu.be/GE5V7yl9kzc)): 82 pool builders emailed, 8 quotes
+in a day. The rule that you send every message is added here.
 
 ### [`blockchain-expert`](skills/blockchain-expert/)
 
@@ -212,9 +251,61 @@ it has had no human expert review, and the snapshot should be re-checked after a
 the regulation file is orientation for asking a professional the right question. One file of my
 own product research is not published.
 
+### [`ship-check`](skills/ship-check/)
+
+The correctness pass for a web page before it goes live: four checks, each one built from a
+defect that actually shipped. Browser support is looked up in the Baseline dataset instead of
+recalled (`scripts/baseline.js` prints the status, the date a feature became safe, the first
+supporting versions and how old the data is). Colour contrast is measured against WCAG 2.2
+(`scripts/contrast.js` takes one pair, a list, or every custom-property pair in a stylesheet,
+and exits non-zero on a failure). Then: one `<main>` landmark, reserved space for anything that
+loads late, a rewrite instead of a redirect on the entry URL, and a `prefers-reduced-motion`
+path for anything that moves. Two zero-dependency Node scripts. The Baseline data is
+[`web-features`](https://github.com/web-platform-dx/web-features) by the W3C WebDX Community
+Group (Apache-2.0); it is not bundled, you install it or point the script at a copy. Not a
+security audit and not design taste.
+
+### [`webcraft`](skills/webcraft/)
+
+The build side of the same job: a workflow for shipping real web UI. One block of CSS custom
+properties for every colour and size; image "slots" that default to `none`, so a component can
+be wired before its image exists; AI-generated imagery (a three-field prompt, fan out and judge,
+correct a wrong image instead of re-rolling it, draft small and upscale only the winner);
+compression before anything is wired in; looking at the rendered page instead of trusting the
+CSS; small git checkpoints; and a scroll-scrubbed frame sequence drawn on canvas. Ships
+`scripts/compress-image.ps1` (Windows PowerShell: resize and re-encode to JPEG). The imagery
+sections name the Higgsfield MCP because that is the tool it was built with, and the model table
+in it will date. The scroll-sequence section is written down but has not been built end to end
+yet, and says so. Run `ship-check` on what it produces.
+
+## Credits
+
+Where a skill stands on someone else's work, the credit is theirs. The licence notices are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+| Skill | Built on | By | Licence | What came from there |
+|---|---|---|---|---|
+| `reverse-engineer` | [morluto/rea](https://github.com/morluto/rea) | morluto | MIT | The method: order of work, evidence labels, a route per kind of target |
+| `adversarial-code-review` | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT | The rationalizations-table idea, the second-reviewer rules, the runtime-verification workflow |
+| `deslopify-copy` | [blader/humanizer](https://github.com/blader/humanizer) | Siqi Chen | MIT | The pass-1 pattern list, which codifies Wikipedia's "Signs of AI writing" |
+| `deslopify-copy` | [ItsssssJack/SlopMonster](https://github.com/ItsssssJack/SlopMonster) | Jack Roberts | MIT | One rule |
+| `decisions-ledger` | [seandavi/lifeos-template](https://github.com/seandavi/lifeos-template) | Sean Davis | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The `/decide` and `/decide-revisit` pattern; re-written, shorter |
+| `ship-check` | [web-platform-dx/web-features](https://github.com/web-platform-dx/web-features) | W3C WebDX Community Group | Apache-2.0 | The Baseline data, read at run time and not bundled |
+| `skill-security-audit` | Published research | Snyk, Cato CTRL, Datadog Security Labs, Reversec Labs, the SKILLJECT authors | n/a | The threat model. The workflow is mine; the findings are theirs. The optional second scanner it mentions is [ryo-ebata/cc-audit](https://github.com/ryo-ebata/cc-audit) (MIT) |
+| `pine-v6-guidelines` | *To Pine Script version 6* migration guide | TradingView | n/a | Every v5-to-v6 fact |
+| `deep-extract` | The `deep-research` skill | Anthropic | n/a | The coordinator shape: parallel lanes, one notes file each, one writer |
+| `quote-wrangler` | A clip on *The Next New Thing* ([episode](https://youtu.be/GE5V7yl9kzc)) | the creator shown in it | n/a | The idea |
+
+The other five (`infographic`, `skill-publishing`, `claude-desktop-windows-triage`,
+`blockchain-expert`, `webcraft`) were written from scratch; `blockchain-expert` cites its sources
+inside its own files.
+
+None of these is a fork. Each was re-written for a different setup instead of copied, and where
+the wording still follows the original closely (the `deslopify-copy` pattern list), the notices
+file carries the upstream licence. If something of yours is here without proper credit, open an
+issue and it gets fixed.
+
 ## Licence
 
-MIT — see [LICENSE](LICENSE). Use it, fork it, adapt it.
-
-The workflow is my own; the threat model summarizes published research by the groups named
-above, and the credit for the findings is theirs.
+MIT — see [LICENSE](LICENSE). Use it, fork it, adapt it. Material credited above keeps its own
+licence; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

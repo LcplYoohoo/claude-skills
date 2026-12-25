@@ -5,7 +5,7 @@ description: Deep, comprehensive extraction of a video, stream, article or repo 
 
 # deep-extract
 
-A single-pass extraction is one reader: read the transcript, verify what is cheap to verify, grade the rest. That is right for a 20-minute roundup. It is wrong when the user says "deep", when the source makes claims with money behind them, or when a video names more repos, numbers or levels than one reader can check without skipping. This skill is that case: a coordinator pattern (parallel lanes, one notes file each, one writer) with a grade on every claim.
+A single-pass extraction is one reader: read the transcript, verify what is cheap to verify, grade the rest. That is right for a 20-minute roundup. It is wrong when the user says "deep", when the source makes claims with money behind them, or when a video names more repos, numbers or levels than one reader can check without skipping. This skill is that case: a coordinator pattern (parallel lanes, one notes file each, one writer; the shape of Anthropic's `deep-research` skill) with a grade on every claim.
 
 Most of these sources are selling something. The job is to say how much each claim is worth and what could not be checked, and to keep the source's enthusiasm out of the write-up.
 
