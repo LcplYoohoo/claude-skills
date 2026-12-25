@@ -152,6 +152,11 @@ OOS sample size). New scripts get the same treatment.
 5. Chart discipline: read the chart through data tools, not screenshots. A screenshot proves nothing a
    reviewer can re-check.
 6. Risk-limit files are owner-only. Agents read them, never write them.
+7. **A save names its script.** When an agent saves through an editor automation tool, it states the
+   script name it expects, the tool refuses unless the editor title shows that name, and the save
+   counts only if the version number moved. A tool that swaps the editor text and saves will
+   overwrite whichever script the open tab holds. Read back which script the buffer belongs to
+   before trusting a save.
 
 ---
 

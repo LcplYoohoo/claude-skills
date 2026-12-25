@@ -61,7 +61,7 @@ were false positives, not misses:
   The rule claimed "with no try/catch" and had no way to check it. **Seven of the twenty-one
   findings on the first tree scan were this shape.** It now walks back through brace depth to
   find an enclosing `try`.
-- A **correctly doubled** `"C:\dev\tools"` was flagged as a broken escape.
+- A **correctly doubled** `"C:\data\tools"` was flagged as a broken escape.
 - An inline comment — `run(); // JSON.parse(fs.readFileSync(p))` — was reported as a defect.
 - The self-suppression was applied to **every** file, so any other module declaring
   `const RULES = [` had its real findings silently discarded.
@@ -74,7 +74,7 @@ an unindented `];` and it does. Verify before fixing, including when the reviewe
 
 **Found afterwards, 2026-10-09:** `windows-path-escape` read the tail of an R-multiple label —
 `${triggerR}R:` then a real newline escape — as drive `R:` and reported
-`kill-switch-monitor.js:373`, correct code, as CERTAIN. "Preceded by a non-letter" let `}`,
+`monitor.js:373`, correct code, as CERTAIN. "Preceded by a non-letter" let `}`,
 digits and `_` through; a drive letter must now follow the opening quote, whitespace or one of
 `( = , ; '`. Two costs, both absent from the tree today: a broken path right after `:`, `[`,
 `@`, `>` or `/` is no longer flagged, and a one-letter label at an allowed spot
@@ -290,6 +290,29 @@ brief by name.
 > attempt did not make"; "a key never seen working"), and each promise came back as a finding. Knowing
 > the advice above did not stop it. Checking each line against the code is what did, from pass 5 on.
 
+### 18. Does an outside reference agree with the number?
+
+**The class the first seventeen cannot catch:** output that is wrong by a margin. No gate skipped, no
+sentinel in arithmetic, no missing check, nothing a string match or a test with constant inputs can
+see — a units slip, a rounding, a window that has not settled, a formula seeded differently from the
+reference. The code runs, the tests pass, the number is 2% off, and nobody notices until something
+outside the code is put next to it.
+
+**Ask it whenever the change computes, converts or aggregates a value anyone will act on:** a price,
+a size, an indicator, a tax figure, a count that gates a decision. Name the outside source (the
+exchange's own number, a charting platform's screener, the statute's table, a second implementation,
+a hand calculation from the formula's definition), put the two numbers side by side in the review, and
+write the gap. A gap is a finding until it is explained; "feed-dependent" is a rationalization, not an
+explanation. If no outside source is reachable from where you sit, the honest answer is
+**UNVERIFIED, with the source named** — that fails a HIGH on purpose when the number matters.
+
+> 2026-10-22, a set of trading scripts: a daily EMA200 was up to **2.1% high** on a 420-bar window.
+> Invisible to reading, invisible to every test (constant inputs cannot see a wrong smoothing seed),
+> obvious beside a charting platform's own EMA200. The author had called the gap "feed-dependent" the
+> day before. It was first written up as a lesson in an appendix; a second reader's review of this
+> skill (2026-10-28) pointed out that a lesson in an appendix is never required of a review — an angle
+> is. This is that angle.
+
 ### Before you hand it to a reviewer: the eight questions v0.33.121 paid for
 
 Each Codex pass on the v0.33.121 setup window (2026-10-22) found something one of these questions would have
@@ -395,6 +418,20 @@ actionable, you are validating, not reviewing. Stop and say so.
 
 ---
 
+## Reviewer mode — when you are a reader with no write access
+
+Several instructions in this file say *fix* ("Fix the class, not the line", "Fix the brief, re-run",
+"Fix, then re-run this angle"). They are written for the **author** of the change. A reviewer of
+someone else's tree, where the tree is read-only to the reviewer, reads them this way:
+
+- **"Fix" means "record":** write the finding with its repro and let the owner fix it. Angle 17 still
+  applies — search the whole change for the same habit and list every site — but as findings, not edits.
+- **"Fix the brief, re-run" does not apply:** the evidence you were handed is the evidence. A contract
+  misread is noted as such and the finding is classified, not re-run with other files.
+- **Verification happens on copies**, in a scratch directory, never in the tree under review.
+
+---
+
 ## Common rationalizations
 
 The angles ask what the *code* got wrong. This table asks what *you* will talk yourself out of,
@@ -421,7 +458,7 @@ this codebase. Mechanism adapted from `addyosmani/agent-skills` (MIT); the rows 
 
 **On the code you just wrote, before saying it is done.** Not later, not on a schedule.
 
-1. Take the seventeen angles in order (13-17 are the habits from v0.33.120's ten-pass gate - run them while writing, too). For each, write down the answer — even "N/A, no string
+1. Take the eighteen angles in order (13-17 are the habits from v0.33.120's ten-pass gate - run them while writing, too). For each, write down the answer — even "N/A, no string
    comparison here". **Writing the answer is the work; reading the question is not.**
 2. For any angle that produces a candidate, **construct the input and run it.** A suspicion is
    not a finding. Six of the nine Codex findings were confirmed by a five-second test.
@@ -469,7 +506,7 @@ report any wall, timeout, empty or truncated answer as NO REVIEW PERFORMED, neve
 
 ## Provenance
 
-Steps 1 and 2 and the seventeen angles are ours, built from defects this codebase shipped (13-17 added 2026-10-21 from the 29 Codex findings on the guided setup).
+Steps 1 and 2 and the eighteen angles are ours, built from defects this codebase shipped (13-17 added 2026-10-21 from the 29 Codex findings on the guided setup).
 
 **Added 2026-09-18 from `addyosmani/agent-skills` (MIT, 96,363 stars, Addy Osmani):** the
 *mechanism* of a rationalizations table, the reviewer discipline rules (withhold the claim,

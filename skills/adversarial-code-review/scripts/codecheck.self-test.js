@@ -1,9 +1,9 @@
 // codecheck.self-test.js — regression fixtures for codecheck.js, offline: `node scripts/codecheck.self-test.js`.
 //
 // WHY THIS EXISTS (2026-10-09): codecheck.js shipped with no test file, and no fixture file for it exists anywhere
-// ("7/7 fixtures fire" is all OS.md recorded), so every false positive was fixed by hand and nothing stopped it coming
+// ("7/7 fixtures fire" is all the registry recorded), so every false positive was fixed by hand and nothing stopped it coming
 // back. The one that forced this file: windows-path-escape read the tail of an R-multiple label — the "R:" in
-// ${triggerR}R: followed by a real newline escape — as drive R: and reported kill-switch-monitor.js:373 as CERTAIN on
+// ${triggerR}R: followed by a real newline escape — as drive R: and reported monitor.js:373 as CERTAIN on
 // correct code. A false positive is a defect in the rule, so it gets a test like any other defect.
 //
 // Covers windows-path-escape only. The other six CERTAIN rules still have no persisted fixture.
@@ -57,8 +57,8 @@ for (const [label, line] of FLAGGED) {
 
 // ---- must stay quiet: correct code, or no drive letter at all ---------------------------------------------------------
 const QUIET = [
-  // 2026-10-09 — kill-switch-monitor.js:373, verbatim. The "R:" is the end of a "-2R:" label, preceded by the } of ${triggerR}.
-  ['the reported case: ${triggerR}R: then a newline escape (kill-switch-monitor.js:373)',
+  // 2026-10-09 — monitor.js:373, verbatim. The "R:" is the end of a "-2R:" label, preceded by the } of ${triggerR}.
+  ['the reported case: ${triggerR}R: then a newline escape (monitor.js:373)',
     'const text = `${breached.length} simulated position(s) at or beyond ${triggerR}R:{BS}n{BS}n${lines}{BS}n{BS}n`;'],
   ['the same shape with a tab escape', 'const text = `${n}R:{BS}t${v}`;'],
   // 2026-09-16 — archify's visual-check.mjs.
@@ -84,6 +84,27 @@ check('CLI: a broken path exits 1 and names the rule', rBad.status === 1 && rBad
 check('CLI: the reported case exits 0 with nothing found', rOk.status === 0 && /Nothing found/.test(rOk.stdout), `exit ${rOk.status}`);
 const rSelf = run(__filename);
 check('this test file is clean under codecheck (so `codecheck.js --self` stays clean with it in the tree)', rSelf.status === 0, `exit ${rSelf.status}`);
+
+// ---- temp-file-outside-try (HINT): both directions, 2026-10-24 ---------------------------------------------------------
+// An atomic JSON writer writes the temp file INSIDE the try whose finally removes it, then opens an inner try
+// for the rename; the rule read the inner try as "the try after the write" and flagged correct code.
+const tmpHits = (src) => checkFile(put(src), true).filter((h) => h.rule === 'temp-file-outside-try');
+const TMP_BAD = 'function w(fp, s) {\n  const tmp = fp + ".tmp";\n  fs.writeFileSync(tmp, s);\n  try {\n    fs.renameSync(tmp, fp);\n  } finally {\n    try { fs.unlinkSync(tmp); } catch { /* gone */ }\n  }\n}';
+const TMP_OK = 'function w(fp, s) {\n  const tmp = fp + ".tmp";\n  try {\n    fs.writeFileSync(tmp, s);\n    try { fs.renameSync(tmp, fp); } catch { /* lock */ fs.writeFileSync(fp, s); }\n  } finally {\n    try { fs.unlinkSync(tmp); } catch { /* gone */ }\n  }\n}';
+check('temp-file-outside-try: a temp write BEFORE its try is flagged', tmpHits(TMP_BAD).length === 1, `${tmpHits(TMP_BAD).length} hit(s)`);
+check('temp-file-outside-try: a temp write already inside the try, followed by an inner try, stays quiet', tmpHits(TMP_OK).length === 0, `${tmpHits(TMP_OK).length} hit(s)`);
+
+// ---- string-literal context (sentinel-arithmetic, unguarded-json-parse), 2026-10-28 ------------------------------------
+// A second reviewer's self-review ran codecheck over a self-test file, which plants both bugs into a scratch file through a
+// string literal; both were reported CERTAIN on correct code. The pieces below are joined at run time so this file's own
+// source never contains the bug shapes outside a string either.
+const SENT = "argv.slice(argv.indexOf('--focus')" + ' + 1)';
+const JP = 'JSON' + ".parse(fs.readFileSync('cfg.json', 'utf8'))";
+const litHits = (src, rule) => checkFile(put(src), false).filter((h) => h.rule === rule);
+check('sentinel-arithmetic: the bug as code is flagged', litHits('const files = ' + SENT + ';', 'sentinel-arithmetic').length === 1);
+check('sentinel-arithmetic: the same text inside a string literal stays quiet', litHits('fs.writeFileSync(f, "const files = ' + SENT + ';");', 'sentinel-arithmetic').length === 0);
+check('unguarded-json-parse: the bug as code is flagged', litHits('const cfg = ' + JP + ';', 'unguarded-json-parse').length === 1);
+check('unguarded-json-parse: the same text inside a string literal stays quiet', litHits('fs.writeFileSync(f, "const cfg = ' + JP + ';");', 'unguarded-json-parse').length === 0);
 
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { /* temp dir */ }
 console.log(`\n${fail ? 'FAIL' : 'OK'}    ${pass}/${pass + fail} checks passed.`);

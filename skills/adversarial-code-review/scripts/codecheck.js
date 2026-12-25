@@ -14,7 +14,7 @@
  * defect this codebase has actually shipped**. Not the sentinel arithmetic that made a
  * tool drop its own filename argument; not the flag value that became a positional path;
  * not the regex built from a string whose `\s` was eaten before it compiled; not the
- * unguarded `JSON.parse` that took the kill-switch monitor down. A general linter finds
+ * unguarded `JSON.parse` that took a safety monitor down. A general linter finds
  * unused variables and missing semicolons in code written carelessly. The code here is
  * written carefully and fails a different way: **the implementation matches the intent,
  * and the intent was incomplete.**
@@ -31,7 +31,7 @@
  *   HINT      The pattern is where the bug lives. Needs `--hints`, and needs a human.
  *
  * WHAT IT CANNOT DO. It reads text. It cannot know whether a check actually fires, whether
- * a picture rendered, or whether a specification was complete. Those need the twelve angles
+ * a picture rendered, or whether a specification was complete. Those need the eighteen angles
  * in the `adversarial-code-review` skill and, for anything that ships, a look at the real
  * output. **This is the mechanical half of the pass, never the whole of it.**
  */
@@ -137,7 +137,7 @@ const RULES = [
     // after whitespace or one of ( = , ; ' — never after a word character or a closing }.
     // "Preceded by a NON-letter" was too loose: it let a digit, an underscore and the } of a
     // ${...} through, so `${triggerR}R:` plus a real newline escape (the end of a "-2R:"
-    // label) read as drive R: and kill-switch-monitor.js:373, correct code, was reported
+    // label) read as drive R: and monitor.js:373, correct code, was reported
     // CERTAIN. 2026-10-09; fixtures in codecheck.self-test.js.
     // The group is optional because `"C:\...` puts the letter immediately after the quote —
     // making it mandatory dropped the main case and the fixture count went 7 -> 6, which is
@@ -259,6 +259,26 @@ function insideTry(src, idx) {
   return false;
 }
 
+/**
+ * Is this offset inside a string literal on its own line?
+ *
+ * A second reviewer's self-review (2026-10-28) ran codecheck over a self-test that PLANTS the sentinel and
+ * JSON.parse bugs into a scratch file through a string literal, and both were reported CERTAIN on correct code.
+ * Same-line quote parity: an odd number of unescaped ' " ` before the offset means the match is quoted text.
+ * Applied only to the rules whose pattern is code (not windows-path-escape, whose defect LIVES inside a string).
+ */
+function insideStringLiteral(src, idx) {
+  const lineStart = src.lastIndexOf('\n', idx - 1) + 1;
+  const before = src.slice(lineStart, idx);
+  let q = null;
+  for (let i = 0; i < before.length; i++) {
+    const c = before[i];
+    if (c === '\\') { i++; continue; }
+    if (q) { if (c === q) q = null; } else if (c === '"' || c === "'" || c === '`') q = c;
+  }
+  return q !== null;
+}
+
 function checkFile(file, wantHints) {
   let src;
   try { src = fs.readFileSync(file, 'utf8'); } catch { return []; }
@@ -288,8 +308,13 @@ function checkFile(file, wantHints) {
     let m;
     while ((m = rule.re.exec(src)) !== null) {
       if (inCommentOrDoc(src, m.index) || inOwnRules(m.index)) continue;
-      // The json rule is the only one whose claim depends on surrounding context.
+      // Three rules' claims depend on surrounding context.
       if (rule.id === 'unguarded-json-parse' && (isTestFile || insideTry(src, m.index))) continue;
+      if ((rule.id === 'unguarded-json-parse' || rule.id === 'sentinel-arithmetic') && insideStringLiteral(src, m.index)) continue;
+      // A temp write already inside the try whose finally cleans it up is the FIX, not the defect. The regex only sees
+      // a write followed by a try; the inner `try { rename } catch` of an atomic JSON writer matched it
+      // (4 hints, all correct code, 2026-10-24).
+      if (rule.id === 'temp-file-outside-try' && insideTry(src, m.index)) continue;
       found.push({
         file, line: lineAt(src, m.index), rule: rule.id, tier: rule.tier,
         what: rule.what, why: rule.why, earned: rule.earned, fix: rule.fix,
@@ -371,11 +396,11 @@ function main(argv) {
   const hints = all.length - certain;
   if (!all.length) {
     console.log('Nothing found. That is a real result for these rules — but they are');
-    console.log('MECHANICAL. Run the twelve angles in `adversarial-code-review` for the');
+    console.log('MECHANICAL. Run the eighteen angles in `adversarial-code-review` for the');
     console.log('defects no pattern can see, and look at the actual output before shipping.');
   } else {
     console.log(certain + ' certain, ' + hints + ' hint(s), across ' + byRule.size + ' rule(s).');
-    console.log('\nThis is the mechanical half. The twelve angles in `adversarial-code-review`');
+    console.log('\nThis is the mechanical half. The eighteen angles in `adversarial-code-review`');
     console.log('cover what a pattern cannot: an incomplete specification, a check that never');
     console.log('fires, a picture that rendered blank.');
   }

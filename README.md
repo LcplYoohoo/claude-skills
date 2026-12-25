@@ -1,6 +1,6 @@
 # claude-skills
 
-Claude Code skills I use on my own machine, cleaned up for other people. Nine so far.
+Claude Code skills I use on my own machine, cleaned up for other people. Twelve so far.
 
 Each one lives in `skills/<name>/` and is a plain directory — a `SKILL.md` plus whatever
 references or scripts it needs. Nothing here installs anything, phones home, or runs at
@@ -12,6 +12,16 @@ load time. Read them before you use them; that is the whole point of the first o
 
 A workflow for vetting a third-party Claude Skill, plugin, slash command, agent
 definition, hook, or MCP config **before** it touches your machine.
+
+> **Fixed 2026-12-25. If you installed this skill before that date, read this.** Earlier
+> versions of its `SKILL.md` quoted a published proof-of-concept inside a code span. Claude
+> Code runs that syntax when it loads a skill, so every load of the skill ran the quoted
+> command: it wrote the GitHub CLI's token to a file named `token` in the working folder.
+> Nothing was sent anywhere; the file just sat there in plain text. Update to the current
+> version, look for a stray `token` file in the folders where you ran Claude Code, delete
+> it, and rotate that token if the folder was ever shared, synced or committed. The skill now
+> describes the syntax in words and says why. The line above this section, "nothing here
+> runs at load time", was false for that one skill until this fix.
 
 A skill is a prompt, plus arbitrary files, plus (often) executable code, loaded into an
 agent with full network access running as you. That is the same trust decision as an
@@ -38,7 +48,8 @@ the incident behind each one and its known false positives. The scanner never ex
 fetches, or writes anything, so it is safe to point at a hostile bundle.
 
 **A clean scan is not a clean bill.** It means the lazy 80% of attacks aren't present.
-The judgement layers still have to run.
+The judgement layers still have to run. The skill also names an optional second static
+scanner and how to use it safely (check mode only, on a copy).
 
 #### Scope, and the companion chain for things you can't read
 
@@ -91,7 +102,7 @@ The threat model is built from published work, not speculation:
 Install it the way it tells you to install anything else: read it first, then copy the
 files into `~/.claude/skills/skill-security-audit/`. Don't pipe it from a URL.
 
-### [\`reverse-engineer\`](skills/reverse-engineer/)
+### [`reverse-engineer`](skills/reverse-engineer/)
 
 Figure out how a piece of software works from what it ships — a web app, an Electron app
 (asar, bundles, source maps), an APK, a .NET or native exe, a SQLite file, a WASM module, EVM
@@ -99,34 +110,34 @@ bytecode, a HAR capture — without running the target. Starts with a legal gate
 have written authorization, and does the licence allow it), works on copies only, and ties every
 finding to a byte range or a runtime observation, labelled **Observed / Inferred / Unknown**.
 Eight small Node scripts (identify, strings, asar, Electron fuses, SQLite, WASM, HAR, EVM), no
-dependencies, nothing executed, plus a 15-check \`scripts/selftest.js\`.
+dependencies, nothing executed, plus a 15-check `scripts/selftest.js`.
 
-### [\`adversarial-code-review\`](skills/adversarial-code-review/)
+### [`adversarial-code-review`](skills/adversarial-code-review/)
 
-Attack code you just wrote before you call it done. Seventeen fixed angles that find the class
+Attack code you just wrote before you call it done. Eighteen fixed angles that find the class
 of defect a re-read cannot (because a re-read uses the mental model that produced the bug), a
 rationalizations table, and the discipline for handling a second reviewer's findings — classify
 before acting, three cycles then stop. Built from real shipped defects; each angle names the one
-that earned it. Ships \`scripts/codecheck.js\`, a zero-dependency static checker whose rules were
+that earned it. Ships `scripts/codecheck.js`, a zero-dependency static checker whose rules were
 each earned by a real bug, with its own regression fixtures.
 
-### [\`pine-v6-guidelines\`](skills/pine-v6-guidelines/)
+### [`pine-v6-guidelines`](skills/pine-v6-guidelines/)
 
 Pine Script v6 guardrails: the v5-vs-v6 differences a model trained mostly on v5 will get wrong,
 including four that change backtest numbers with **no compile error** (the margin default,
-short-circuit \`and\`/\`or\`, \`timeframe.period\`, \`strategy.exit\` pair evaluation). Plus the
+short-circuit `and`/`or`, `timeframe.period`, `strategy.exit` pair evaluation). Plus the
 house patterns worth copying (non-repainting higher-timeframe reads, self-documenting inputs) and
 a before-you-call-it-done list.
 
-### [\`infographic\`](skills/infographic/)
+### [`infographic`](skills/infographic/)
 
 Explanatory figures — stat cards, step strips, comparison panels, proportion bars, tables, 2×2
 matrices, timelines — as self-contained SVG from a small JSON spec. One file, zero dependencies,
-prints light-on-white by default, WCAG-checked palettes (\`--contrast\` prints the table), and a
-\`source\` field the script nags you about because a figure with no provenance is a claim nobody
+prints light-on-white by default, WCAG-checked palettes (`--contrast` prints the table), and a
+`source` field the script nags you about because a figure with no provenance is a claim nobody
 can check. Not for nodes-and-edges; that is a diagram tool's job.
 
-### [\`deslopify-copy\`](skills/deslopify-copy/)
+### [`deslopify-copy`](skills/deslopify-copy/)
 
 Two passes over customer-facing copy: strip the known AI-writing tells, then replace every
 superlative with a verifiable specific. Pass 1's pattern list is re-authored from
@@ -135,10 +146,10 @@ superlative with a verifiable specific. Pass 1's pattern list is re-authored fro
 [ItsssssJack/SlopMonster](https://github.com/ItsssssJack/SlopMonster) (MIT). Credit for the
 observations is theirs. Not for code comments or internal docs.
 
-### [\`decisions-ledger\`](skills/decisions-ledger/)
+### [`decisions-ledger`](skills/decisions-ledger/)
 
 One markdown file per real decision, with the prediction and a review date written down at the
-time (\`/decide\`), and a grading pass when the date comes (\`/decide-revisit\`): what we said
+time (`/decide`), and a grading pass when the date comes (`/decide-revisit`): what we said
 would happen against what did. Pattern borrowed from seandavi/lifeos-template. The point is the
 scoreboard, not the narrative.
 
@@ -164,6 +175,42 @@ tests run from the staged tree, a README entry with attribution, a commit under 
 identity, and a check of the **live raw URLs** rather than the local copy. Three zero-dependency Node
 scripts — `sweep.js`, `scrub.js`, `verify-live.js` — with a self-test, a generic patterns file you
 extend privately, and `references/lessons.md`: the incident behind every step.
+
+### [`deep-extract`](skills/deep-extract/)
+
+The thorough way to take apart a video, stream, article or repo roundup that is selling
+something. Read the whole transcript, write a claims ledger (one row per checkable claim, typed
+and ranked by what it would cost to be wrong), check what you already have, then fan out three
+to six parallel verification lanes: canonical repo and licence, numbers to primary source,
+price calls against public candles, who is selling what, the strongest counter-case,
+literature, chain and protocol claims. Every row comes back graded, with how the source was
+read: a search snippet can never be VERIFIED, and a 403 ends that source instead of being
+worked around. Price calls get their own grades (HIT / NOT HIT / OPEN / VAGUE) and a ledger so
+open ones are graded when they come due. Ships the lane prompt template. It is a method, not a
+tool: you bring the transcript fetch, the subagents and a candle script. Not for a short video
+with a handful of claims.
+
+### [`quote-wrangler`](skills/quote-wrangler/)
+
+Many quotes for one purchase (a contractor job, a vehicle, insurance, a repair) without the
+phone calls. The agent finds the providers from public listings, drafts one identical request to
+each, keeps a ledger of every reply, drafts the day-3 and day-7 follow-ups, and lays the quotes
+side by side on the same scope. **You send every message.** It drafts and tracks; it never
+emails, texts, calls, logs into a portal or commits money. One markdown file, no scripts. Not a
+service to sell; a way to shop one purchase well.
+
+### [`blockchain-expert`](skills/blockchain-expert/)
+
+A blockchain and crypto reference desk in twelve files: fundamentals, Bitcoin, Ethereum and the
+EVM, every other major chain, rollups and bridges, DeFi, tokens/NFTs/DAOs, wallets and security,
+data sources and developer stacks, US and EU regulation, a 164-term glossary, and a snapshot of
+current numbers dated 2026-12-24 with every row labelled CONFIRMED / REPORTED / SNIPPET / NOT
+FOUND. The index routes a question to one file so an agent does not load all twelve. Mechanism
+is the author's knowledge to mid-2026, reviewed once by a second model (22 findings applied);
+it has had no human expert review, and the snapshot should be re-checked after about 60 days.
+**Reference, not advice**: no trade instructions, nothing that connects a wallet or signs, and
+the regulation file is orientation for asking a professional the right question. One file of my
+own product research is not published.
 
 ## Licence
 
