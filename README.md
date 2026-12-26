@@ -1,5 +1,10 @@
 # claude-skills
 
+[![Licence: MIT](https://img.shields.io/github/license/LcplYoohoo/claude-skills?color=3ddbb4)](LICENSE)
+[![Skills: 14](https://img.shields.io/badge/skills-14-3ddbb4)](#skills)
+[![Last commit](https://img.shields.io/github/last-commit/LcplYoohoo/claude-skills?color=f2b441)](https://github.com/LcplYoohoo/claude-skills/commits/main)
+[![Third-party work credited](https://img.shields.io/badge/upstream-credited%20by%20name-f2b441)](#credits)
+
 Claude Code skills I use on my own machine, cleaned up for other people. Fourteen so far.
 
 Each one lives in `skills/<name>/` and is a plain directory — a `SKILL.md` plus whatever
@@ -304,6 +309,13 @@ None of these is a fork. Each was re-written for a different setup instead of co
 the wording still follows the original closely (the `deslopify-copy` pattern list), the notices
 file carries the upstream licence. If something of yours is here without proper credit, open an
 issue and it gets fixed.
+
+## Contributing and security
+
+Bug reports, corrections with a source and credit fixes are welcome; new skills are better
+published in your own repo. The details are in [CONTRIBUTING.md](CONTRIBUTING.md). Report a
+security problem privately, through the Security tab, as [SECURITY.md](SECURITY.md) describes.
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

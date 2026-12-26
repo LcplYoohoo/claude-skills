@@ -1,0 +1,42 @@
+name: Bug in a skill or script
+description: A skill gave wrong guidance, or one of its scripts failed or reported the wrong thing.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problem? Do not file it here. Use the Security tab, then "Report a vulnerability".
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill
+      placeholder: skill-security-audit
+    validations:
+      required: true
+  - type: textarea
+    id: ran
+    attributes:
+      label: What you ran or asked
+      description: The command, or the request you gave Claude Code. Remove anything private.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Paste the output. For a checker, the smallest input that shows the problem helps most.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Operating system, Node version, Claude Code version.
+      placeholder: Windows 11, Node 24, Claude Code 2.x

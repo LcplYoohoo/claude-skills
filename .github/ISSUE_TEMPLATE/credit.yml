@@ -1,0 +1,31 @@
+name: Missing or wrong credit
+description: Something here stands on your work, or someone else's, and does not say so correctly.
+labels: ["credit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These get fixed first. Thank you for saying so.
+  - type: input
+    id: skill
+    attributes:
+      label: Which skill or file
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: The original work
+      description: A link to the repository, article, talk or paper.
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Its licence, if you know it
+  - type: textarea
+    id: what
+    attributes:
+      label: What came from there, and how you would like it credited
+    validations:
+      required: true

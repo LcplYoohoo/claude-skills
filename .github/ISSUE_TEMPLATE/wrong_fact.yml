@@ -1,0 +1,30 @@
+name: Wrong or out-of-date fact
+description: A reference file states something that is wrong or has changed.
+labels: ["reference"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Skill and file
+      placeholder: pine-v6-guidelines/SKILL.md
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: What it says now
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What is correct
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the primary source. A correction without one may wait until it can be checked.
+    validations:
+      required: true
