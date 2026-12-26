@@ -67,7 +67,7 @@ Those are the exact requests the original project refuses too.
 | .NET assembly | `re-strings.js` (user strings are UTF-16), `re-identify.js` flags CLI header | — | `ilspycmd` (dotnet tool) for C# |
 | Go / Rust / native exe | `re-strings.js` (Go: `path\t…` module lines; Rust: `/rustc/<hash>/` paths, `.dep-v0`) | — | Ghidra + JDK (Windows: experimental, read-only, minutes per query) |
 
-Scripts: `~/.claude/skills/reverse-engineer/scripts/`, Node 24 built-ins only, no network, nothing executed.
+Scripts: `scripts/` in this skill's folder, Node 24 built-ins only, no network, nothing executed.
 Prove they still work with `node scripts/selftest.js` (builds its own fixtures, ~1 s).
 
 ## 3. Evidence rules (the part that makes it worth doing)

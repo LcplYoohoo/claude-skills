@@ -32,8 +32,36 @@ Several of these stand on other people's work. Who, what and under which licence
 | [`quote-wrangler`](skills/quote-wrangler/) | Many quotes for one purchase without the phone calls; you send every message |
 | [`blockchain-expert`](skills/blockchain-expert/) | A blockchain and crypto reference desk in twelve files |
 
-To use one, copy its folder into `~/.claude/skills/` (or a project's `.claude/skills/`) after you
-have read it. Details on each follow.
+## Install
+
+Read a skill before you install it, whichever way you install it.
+
+**As a plugin.** This repo is a Claude Code plugin marketplace. Each line below adds the
+marketplace and installs one bundle in a single step (Claude Code 2.1.275 or later):
+
+| Bundle | Skills | Install |
+|---|---|---|
+| `skill-safety` | `skill-security-audit`, `skill-publishing` | `/plugin install skill-safety --marketplace LcplYoohoo/claude-skills` |
+| `code-review-kit` | `adversarial-code-review`, `reverse-engineer` | `/plugin install code-review-kit --marketplace LcplYoohoo/claude-skills` |
+| `web-ship` | `webcraft`, `ship-check` | `/plugin install web-ship --marketplace LcplYoohoo/claude-skills` |
+| `research-desk` | `deep-extract`, `quote-wrangler`, `decisions-ledger` | `/plugin install research-desk --marketplace LcplYoohoo/claude-skills` |
+| `writing-kit` | `deslopify-copy`, `infographic` | `/plugin install writing-kit --marketplace LcplYoohoo/claude-skills` |
+| `windows-triage` | `claude-desktop-windows-triage` | `/plugin install windows-triage --marketplace LcplYoohoo/claude-skills` |
+| `trading-dev` | `pine-v6-guidelines`, `blockchain-expert` | `/plugin install trading-dev --marketplace LcplYoohoo/claude-skills` |
+| `all-skills` | all fourteen | `/plugin install all-skills --marketplace LcplYoohoo/claude-skills` |
+
+Install `all-skills` or the bundles, not both, or every skill loads twice. On an older
+Claude Code, run `/plugin marketplace add LcplYoohoo/claude-skills` first, then
+`/plugin install <bundle>@lcplyoohoo-skills`. A plugin skill is called with its bundle name
+in front: `/skill-safety:skill-security-audit`.
+
+An install stays at the commit it was installed from until you update it. An update is new
+code: read the diff first.
+
+**By hand.** Copy a skill's folder into `~/.claude/skills/` (or a project's
+`.claude/skills/`). Nothing else is needed.
+
+Details on each skill follow.
 
 ### [`skill-security-audit`](skills/skill-security-audit/)
 
@@ -126,8 +154,9 @@ The threat model is built from published work, not speculation:
 - **Reversec Labs** — `allowed-tools: Bash(*)` and `permissionMode: bypassPermissions`
   skip per-action permission prompts entirely; they demonstrated a working reverse shell.
 
-Install it the way it tells you to install anything else: read it first, then copy the
-files into `~/.claude/skills/skill-security-audit/`. Don't pipe it from a URL.
+Install it the way it tells you to install anything else: read it first, then install the
+`skill-safety` bundle or copy the files into `~/.claude/skills/skill-security-audit/`.
+Don't pipe it from a URL.
 
 ### [`reverse-engineer`](skills/reverse-engineer/)
 

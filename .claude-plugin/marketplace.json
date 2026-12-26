@@ -1,0 +1,112 @@
+{
+  "name": "lcplyoohoo-skills",
+  "owner": {
+    "name": "LcplYoohoo",
+    "url": "https://github.com/LcplYoohoo"
+  },
+  "metadata": {
+    "description": "Fourteen Claude Code skills, cleaned up so they run on someone else's machine. Nothing installs anything, phones home or runs at load time. Install one bundle or all of them."
+  },
+  "plugins": [
+    {
+      "name": "skill-safety",
+      "description": "Vet a third-party skill, plugin, hook or MCP config before it touches your machine, and publish your own without your name, paths or projects coming with it.",
+      "source": "./",
+      "strict": false,
+      "category": "security",
+      "skills": [
+        "./skills/skill-security-audit",
+        "./skills/skill-publishing"
+      ]
+    },
+    {
+      "name": "code-review-kit",
+      "description": "Eighteen fixed angles and a mechanical checker that find the defects a re-read cannot, plus a method for working out how software works from what it ships.",
+      "source": "./",
+      "strict": false,
+      "category": "development",
+      "skills": [
+        "./skills/adversarial-code-review",
+        "./skills/reverse-engineer"
+      ]
+    },
+    {
+      "name": "web-ship",
+      "description": "Build a web page with a real design system, then check browser support, contrast, landmarks and reduced motion before it ships.",
+      "source": "./",
+      "strict": false,
+      "category": "development",
+      "skills": [
+        "./skills/webcraft",
+        "./skills/ship-check"
+      ]
+    },
+    {
+      "name": "research-desk",
+      "description": "Grade every claim in a video or article against its source, collect many quotes for one purchase, and record decisions with a prediction and a review date.",
+      "source": "./",
+      "strict": false,
+      "category": "productivity",
+      "skills": [
+        "./skills/deep-extract",
+        "./skills/quote-wrangler",
+        "./skills/decisions-ledger"
+      ]
+    },
+    {
+      "name": "writing-kit",
+      "description": "Strip the AI-writing tells from customer-facing copy, and turn a finding or a set of numbers into a self-contained SVG figure.",
+      "source": "./",
+      "strict": false,
+      "category": "productivity",
+      "skills": [
+        "./skills/deslopify-copy",
+        "./skills/infographic"
+      ]
+    },
+    {
+      "name": "windows-triage",
+      "description": "Work out why Claude Desktop on Windows died, relaunched or lost Remote Control, from its own logs. Read-only by default.",
+      "source": "./",
+      "strict": false,
+      "category": "development",
+      "skills": [
+        "./skills/claude-desktop-windows-triage"
+      ]
+    },
+    {
+      "name": "trading-dev",
+      "description": "Pine Script v6 authoring guardrails and a blockchain reference desk. Reference material for writing code; not trading or financial advice.",
+      "source": "./",
+      "strict": false,
+      "category": "development",
+      "skills": [
+        "./skills/pine-v6-guidelines",
+        "./skills/blockchain-expert"
+      ]
+    },
+    {
+      "name": "all-skills",
+      "description": "All fourteen skills in one install. Use this or the bundles, not both.",
+      "source": "./",
+      "strict": false,
+      "category": "development",
+      "skills": [
+        "./skills/skill-security-audit",
+        "./skills/skill-publishing",
+        "./skills/adversarial-code-review",
+        "./skills/reverse-engineer",
+        "./skills/webcraft",
+        "./skills/ship-check",
+        "./skills/deep-extract",
+        "./skills/quote-wrangler",
+        "./skills/decisions-ledger",
+        "./skills/deslopify-copy",
+        "./skills/infographic",
+        "./skills/claude-desktop-windows-triage",
+        "./skills/pine-v6-guidelines",
+        "./skills/blockchain-expert"
+      ]
+    }
+  ]
+}

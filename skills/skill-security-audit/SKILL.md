@@ -136,10 +136,11 @@ The rule caught nothing; it just had to be argued past.
 
 ### Step 2 — Automated scan
 
-Run the bundled scanner over the staged copy:
+Run the bundled scanner over the staged copy. The path is relative to this skill's
+folder, wherever it is installed:
 
 ```bash
-bash ~/.claude/skills/skill-security-audit/scripts/scan.sh <staged-dir>
+bash scripts/scan.sh <staged-dir>
 ```
 
 Exit codes: `2` = REJECT-severity hits, `1` = caution-only hits, `0` = no
